@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EducSex Villa Victoria · CECYTEM</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --azul: #1d4ed8; --teal: #0f766e; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #eef4ff 0%, #f8fafc 45%, #f0fdfa 100%);
+      color: #1e293b;
+      min-height: 100vh;
+    }
+    h1, h2, h3, .navbar-brand, .btn-edu { font-family: 'Fredoka', sans-serif; }
+    .navbar { background: linear-gradient(90deg, #0f172a, #1e3a8a) !important; }
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8, #0d9488);
+      color: #fff;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 14px 30px rgba(29, 78, 216, .18);
+    }
+    .hoja {
+      background: rgba(255,255,255,.96);
+      border: 1px solid #dbeafe;
+      border-top: 4px solid var(--azul);
+      border-radius: 20px;
+      padding: 1.4rem;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, .06);
+      transition: .2s;
+    }
+    .hoja:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(29, 78, 216, .12); }
+    .hoja-teal { border-top-color: var(--teal); }
+    .tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--azul);
+      font-size: .78rem;
+      font-weight: 700;
+      padding: .2rem .7rem;
+      border-radius: 999px;
+      margin-bottom: .5rem;
+    }
+    .tag-teal { background: #ccfbf1; color: var(--teal); }
+    .btn-edu {
+      border: none;
+      border-radius: 999px;
+      padding: .55rem 1.3rem;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, .25);
+      transition: .15s;
+    }
+    .btn-edu:hover { transform: translateY(-1px); color: #fff; filter: brightness(1.05); }
+    .btn-teal {
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, .25);
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="#">EducSex Villa Victoria · CECYTEM</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="#normativa">Normativa</a></li>
+          <li class="nav-item"><a class="nav-link" href="#mitos">Mitos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#centros">Centros</a></li>
+          <li class="nav-item"><a class="nav-link" href="#chat">Chat</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quiz">Cuestionario</a></li>
+          <li class="nav-item"><a class="nav-link" href="#login">Acceso</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <header class="hero mb-4">
+      <span class="badge rounded-pill text-bg-light text-primary mb-2">PEC Villa Victoria · CECYTEM / CECYTO</span>
+      <h1 class="h2 mb-2">Orientación, Derechos y Redes de Apoyo</h1>
+      <p class="mb-0 opacity-90 small">Prevención del embarazo adolescente, información institucional de Villa Victoria y el Estado de México, orientación anónima y evaluación interactiva.</p>
+    </header>
+
+    <section id="login" class="row g-4 mb-4">
+      <div class="col-md-5">
+        <form id="formLogin" class="hoja h-100">
+          <span class="tag">Cuenta</span>
+          <h2 class="h5">Inicio de sesión</h2>
+          <input type="email" id="email" class="form-control rounded-3 mb-2" placeholder="Correo electrónico" required />
+          <input type="password" id="pass" class="form-control rounded-3 mb-3" placeholder="Contraseña" required />
+          <button type="submit" class="btn-edu w-100">Entrar</button>
+          <div id="estadoSesion" class="small mt-2 text-muted">Modo consulta pública</div>
+          <button type="button" id="btnSalir" class="btn btn-sm btn-outline-secondary rounded-pill mt-2 d-none">Cerrar sesión</button>
+        </form>
+      </div>
+
+      <div class="col-md-7">
+        <div class="hoja hoja-teal h-100">
+          <span class="tag tag-teal">Roles</span>
+          <h2 class="h5">Paneles del sistema</h2>
+          <p class="small text-secondary mb-2">
+            <strong>Panel de usuario:</strong> consulta normativa, centros de salud, chat anónimo y cuestionario.
+          </p>
+          <p class="small text-secondary mb-3">
+            <strong>Panel de administrador:</strong> permite registrar centros de salud y revisar estadísticas de evaluaciones y chat.
+          </p>
+
+          <div id="panelAdmin" class="border rounded-4 p-3 bg-light d-none">
+            <strong class="text-primary small">Panel de administrador</strong>
+            <form id="formCentro" class="row g-2 my-1">
+              <div class="col-6"><input id="cNombre" class="form-control form-control-sm" placeholder="Centro de salud" required /></div>
+              <div class="col-6"><input id="cInst" class="form-control form-control-sm" placeholder="IMSS Bienestar / Salud" required /></div>
+              <div class="col-6"><input id="cDir" class="form-control form-control-sm" placeholder="Dirección" required /></div>
+              <div class="col-6"><input id="cHor" class="form-control form-control-sm" placeholder="Horario" required /></div>
+              <div class="col-12"><button type="submit" class="btn-edu btn-teal btn-sm">Guardar centro</button></div>
+            </form>
+            <div id="stats" class="small text-secondary mt-1">Evaluaciones: 0 · Promedio: 0.0 · Chat: 0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="normativa" class="hoja mb-4">
+      <span class="tag">Normativa e Institucional</span>
+      <h2 class="h5">Villa Victoria, Estado de México e IMSS Bienestar</h2>
+      <p class="small text-secondary mb-0">Indicadores del INEGI y la Secretaría de Salud del EDOMEX sobre embarazo adolescente y sus variables socioeconómicas y geográficas en Villa Victoria, derechos sexuales y reproductivos, e impacto en metas personales, profesionales y bienestar socioemocional.</p>
+    </section>
+
+    <section id="mitos" class="mb-4">
+      <h2 class="h5 mb-2">Mitos y Realidades</h2>
+      <div id="listaMitos" class="row g-3"></div>
+    </section>
+
+    <section id="centros" class="mb-4">
+      <h2 class="h5 mb-2">Centros de Atención Médica — Villa Victoria</h2>
+      <div id="listaCentros" class="row g-3"></div>
+    </section>
+
+    <section id="chat" class="hoja hoja-teal mb-4">
+      <span class="tag tag-teal">Apoyo confidencial</span>
+      <h2 class="h5">Chat de Orientación Anónimo</h2>
+      <form id="formChat" class="row g-2 mb-3">
+        <div class="col-md-3"><input id="alias" class="form-control form-control-sm" placeholder="Alias anónimo" required /></div>
+        <div class="col-md-7"><input id="msg" class="form-control form-control-sm" placeholder="Escribe tu duda..." required /></div>
+        <div class="col-md-2"><button type="submit" class="btn-edu btn-teal btn-sm w-100">Enviar</button></div>
+      </form>
+      <div id="listaChat" class="list-group small"></div>
+    </section>
+
+    <section id="quiz" class="hoja">
+      <span class="tag">Evaluación</span>
+      <h2 class="h5">Cuestionario Interactivo</h2>
+      <div id="contenedorQuiz"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://oiesexstnyqdidscmjbi.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable__m6KCMTNhAsGB2pO9cfx_A_E2bt0QEh";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let perfil = null;
+
+    const responder = (t) => t.toLowerCase().includes("centro") || t.toLowerCase().includes("imss")
+      ? "Acude a los servicios de salud o IMSS Bienestar en Villa Victoria para orientación confidencial."
+      : "Gracias por escribir. Revisa Normativa, Centros de Salud o habla con un orientador.";
+
+    async function cargarDatos() {
+      const mitosFallback = [
+        { mito: "Hablar de salud sexual provoca inicio temprano.", realidad: "La información oportuna ayuda a decidir mejor." },
+        { mito: "En la primera relación sexual no hay riesgo de embarazo.", realidad: "Existe probabilidad de embarazo sin protección adecuada." }
+      ];
+      const centrosFallback = [
+        { nombre: "Unidad de Salud Villa Victoria", institucion: "IMSS Bienestar / Salud EDOMEX", direccion: "Cabecera Municipal, Villa Victoria, Méx.", horario: "Lun a Vie 08:00 - 16:00" }
+      ];
+
+      try {
+        const { data: mitos } = await supabase.from("mitos_realidades").select("*").order("id");
+        const listaM = (mitos && mitos.length) ? mitos : mitosFallback;
+        document.getElementById("listaMitos").innerHTML = listaM.map(m =>
+          `<div class="col-md-6"><div class="hoja h-100 small"><span class="badge bg-danger">Mito</span> <p class="fw-semibold my-1">${m.mito}</p><span class="badge bg-success">Realidad</span> <p class="mb-0 text-secondary">${m.realidad}</p></div></div>`
+        ).join("");
+
+        const { data: centros } = await supabase.from("centros_salud").select("*").order("id");
+        const listaC = (centros && centros.length) ? centros : centrosFallback;
+        document.getElementById("listaCentros").innerHTML = listaC.map(c =>
+          `<div class="col-md-6"><div class="hoja hoja-teal h-100 small"><span class="tag tag-teal">${c.institucion}</span><div class="fw-bold">${c.nombre}</div><div class="text-secondary">${c.direccion} · ${c.horario}</div></div></div>`
+        ).join("");
+
+        const { data: chats } = await supabase.from("mensajes_chat").select("*").order("id", { ascending: false }).limit(8);
+        document.getElementById("listaChat").innerHTML = (chats && chats.length) ? chats.map(x =>
+          `<div class="list-group-item rounded-3 mb-1 border"><strong>${x.alias_anonimo}:</strong> ${x.mensaje}<div class="text-success mt-1"><strong>Orientación:</strong> ${x.respuesta_orientacion}</div></div>`
+        ).join("") : `<div class="list-group-item rounded-3 border text-muted">Aún no hay mensajes registrados.</div>`;
+      } catch (_) {
+        document.getElementById("listaMitos").innerHTML = mitosFallback.map(m =>
+          `<div class="col-md-6"><div class="hoja h-100 small"><span class="badge bg-danger">Mito</span> <p class="fw-semibold my-1">${m.mito}</p><span class="badge bg-success">Realidad</span> <p class="mb-0 text-secondary">${m.realidad}</p></div></div>`
+        ).join("");
+        document.getElementById("listaCentros").innerHTML = centrosFallback.map(c =>
+          `<div class="col-md-6"><div class="hoja hoja-teal h-100 small"><span class="tag tag-teal">${c.institucion}</span><div class="fw-bold">${c.nombre}</div><div class="text-secondary">${c.direccion} · ${c.horario}</div></div></div>`
+        ).join("");
+      }
+    }
+
+    async function revisarSesion() {
+      try {
+        const { data: { user } } = await supabase.auth.getUser();
+        const adminBox = document.getElementById("panelAdmin");
+        const btnSalir = document.getElementById("btnSalir");
+        if (!user) {
+          perfil = null;
+          document.getElementById("estadoSesion").textContent = "Modo consulta pública";
+          btnSalir.classList.add("d-none");
+          adminBox.classList.add("d-none");
+          if (typeof window.renderQuiz === "function") window.renderQuiz("contenedorQuiz", supabase, null);
+          return;
+        }
+        const { data: u } = await supabase.from("usuarios").select("id, roles(nombre)").eq("correo", user.email).single();
+        perfil = u;
+        if (typeof window.renderQuiz === "function") window.renderQuiz("contenedorQuiz", supabase, perfil?.id || null);
+        const rol = u?.roles?.nombre || "usuario";
+        document.getElementById("estadoSesion").textContent = `${user.email} (${rol})`;
+        btnSalir.classList.remove("d-none");
+        if (rol === "admin") {
+          adminBox.classList.remove("d-none");
+          const { data: res } = await supabase.from("resultados_cuestionario").select("puntaje");
+          const { count } = await supabase.from("mensajes_chat").select("*", { count: "exact", head: true });
+          const prom = res?.length ? (res.reduce((a, b) => a + b.puntaje, 0) / res.length).toFixed(1) : "0.0";
+          document.getElementById("stats").textContent = `Evaluaciones: ${res?.length || 0} · Promedio: ${prom} · Chat: ${count || 0}`;
+        } else {
+          adminBox.classList.add("d-none");
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById("formLogin").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        const { error } = await supabase.auth.signInWithPassword({ email: email.value.trim(), password: pass.value });
+        document.getElementById("estadoSesion").textContent = error ? error.message : "";
+        revisarSesion();
+      } catch (err) {
+        document.getElementById("estadoSesion").textContent = err.message;
+      }
+    };
+    document.getElementById("btnSalir").onclick = async () => { await supabase.auth.signOut(); revisarSesion(); };
+    document.getElementById("formCentro").onsubmit = async (e) => {
+      e.preventDefault();
+      await supabase.from("centros_salud").insert({ nombre: cNombre.value, institucion: cInst.value, direccion: cDir.value, horario: cHor.value });
+      e.target.reset(); cargarDatos();
+    };
+    document.getElementById("formChat").onsubmit = async (e) => {
+      e.preventDefault();
+      await supabase.from("mensajes_chat").insert({ alias_anonimo: alias.value, mensaje: msg.value, respuesta_orientacion: responder(msg.value) });
+      msg.value = ""; cargarDatos();
+    };
+
+    cargarDatos();
+    revisarSesion();
+  </script>
+</body>
+</html>
